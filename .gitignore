@@ -1,0 +1,26 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Benchmark work / outputs / caches
+work_cache/
+results/
+*.h5
+*.db
+*.db-shm
+*.db-wal
+log.txt
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

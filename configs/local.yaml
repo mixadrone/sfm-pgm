@@ -1,0 +1,44 @@
+# Local Windows configuration (RTX 2080 SUPER 8 GB)
+run_name: "greenlake_oblique_p1"
+
+images_dir: "Z:/_DD/183GreenLake/01-IMG/261130/DJI_202611300056_0123_greenlakeobliquep1"
+cache_dir: "Z:/_mydev/sfm-pgm/work_cache"
+output_dir: "Z:/_mydev/sfm-pgm/results"
+
+recursive_search: true
+subdirs: null          # e.g. ["sub1", "sub2"] to restrict to specific folders
+max_images: null       # null = all images (137 JPGs); pass --max-images 20 for quick tests
+sample_seed: 42
+normalize_16bit: false
+
+# Oblique P1 flight -> 150 m spatial pair radius (set 50.0 for nadir flights)
+max_pair_dist_m: 150.0
+rtk_accuracy_m: 0.03
+control_cam_ratio: 0.10
+control_seed: 42
+
+camera_mode: "SINGLE"
+ba_refine_focal_length: true
+ba_refine_principal_point: false
+ba_refine_extra_params: true
+
+io_workers: 16
+cpu_workers: 0          # 0 = all CPU cores
+dataloader_workers: 0   # 0 avoids Windows spawn overhead
+
+viz_num_pairs: 5
+save_metashape_export: true
+save_plotly_html: true
+
+matchers:
+  - "aliked+lightglue"
+  - "superpoint+lightglue"
+  - "disk+lightglue"
+  - "sift+lightglue"
+  - "xfeat"
+  - "xfeat+lighterglue"
+  - "loftr"
+  - "eloftr"
+
+# Optional per-matcher overrides (leave empty to use imcui defaults)
+matcher_overrides: {}
